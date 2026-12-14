@@ -1,6 +1,6 @@
-# 📊 Dashboard Analytique — Performance Bancaire CAC40
+# 📊 Dashboard Analytique : Performance Bancaire CAC40
 
-Dashboard de reporting automatisé généré en Python : **8 graphiques** couvrant les cours boursiers réels, rendements mensuels, volatilité annualisée, corrélations et drawdowns — pour les **4 valeurs bancaires du CAC40** (BNP Paribas, Soc. Générale, Crédit Agricole, AXA).
+Dashboard de reporting automatisé généré en Python : **8 graphiques** couvrant les cours boursiers réels, rendements mensuels, volatilité annualisée, corrélations et drawdowns, pour les **4 valeurs bancaires du CAC40** (BNP Paribas, Soc. Générale, Crédit Agricole, AXA).
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)
 ![Yahoo Finance](https://img.shields.io/badge/Yahoo%20Finance-cours%20r%C3%A9els%2012%20mois-blue)
@@ -15,11 +15,11 @@ Ce dashboard reproduit le **reporting de suivi de portefeuille bancaire** utilis
 
 > *"Quelles valeurs bancaires ont surperformé l'an passé ? Lesquelles sont trop volatiles pour mon portefeuille ? Est-ce que mes positions sont corrélées ? Quel est mon risque de perte maximale ?"*
 
-Ce sont exactement les questions auxquelles répondent les 8 panneaux — avec les **indicateurs standards de l'analyse de risque** (Sharpe ratio, volatilité annualisée, Max Drawdown, corrélation de Pearson).
+Ce sont exactement les questions auxquelles répondent les 8 panneaux, avec les **indicateurs standards de l'analyse de risque** (Sharpe ratio, volatilité annualisée, Max Drawdown, corrélation de Pearson).
 
 ---
 
-## 📈 KPIs générés — données réelles Yahoo Finance (12 mois)
+## 📈 KPIs générés : données réelles Yahoo Finance (12 mois)
 
 | Indicateur | Description | Utilité métier |
 |-----------|-------------|----------------|
@@ -35,24 +35,24 @@ Ce sont exactement les questions auxquelles répondent les 8 panneaux — avec l
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  KPI Cards × 4  — rendement réel + Sharpe + volatilité      │
+│  KPI Cards × 4  : rendement réel + Sharpe + volatilité      │
 │  BNP Paribas · Soc. Générale · Crédit Agricole · AXA         │
 ├─────────────────────────┬──────────────────────────┬─────────┤
 │  Cours normalisés       │  Rendements mensuels     │ Volati- │
-│  base 100 — 12 mois     │  barres groupées (%)     │ lité %  │
+│  base 100 : 12 mois     │  barres groupées (%)     │ lité %  │
 │  (Yahoo Finance réel)   │  vert=positif, rouge=neg │ annuali-│
 ├─────────────────────────┼──────────────────────────┤ sée     │
 │  Matrice de corrélation │  Distribution rendements │         │
 │  rendements journaliers │  journaliers BNP Paribas │         │
 │  heatmap RdYlGn         │  histogramme + moyenne   │         │
 ├─────────────────────────┴──────────────────────────┴─────────┤
-│  Max Drawdown barres horizontales — 12 mois par valeur       │
+│  Max Drawdown barres horizontales : 12 mois par valeur       │
 └──────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🔧 Données réelles — Yahoo Finance
+## 🔧 Données réelles : Yahoo Finance
 
 Les données sont téléchargées automatiquement via **yfinance** (Yahoo Finance API) au **premier lancement**, puis mises en cache localement pour les exécutions suivantes :
 
@@ -81,7 +81,7 @@ closes.to_csv("data/cac40_banques.csv")   # réutilisé ensuite sans internet
 ## 💡 Exemple de sortie console
 
 ```
-[KPIs] Performance Bancaire CAC40 — 12 mois
+[KPIs] Performance Bancaire CAC40 : 12 mois
 Valeur               Rendement  Volatilite  Sharpe  Max Drawdown
 -----------------------------------------------------------------
 BNP Paribas           +18.4%       22.1%     0.71      -14.2%
@@ -96,10 +96,10 @@ AXA                   +21.6%       17.4%     1.09       -9.6%
 
 Ce type de dashboard est produit dans les équipes BI / Risk des banques pour :
 
-- **Comités de risques** — suivi de la volatilité et des drawdowns du portefeuille
-- **Reporting Bâle III** — indicateurs de marché pour le calcul des exigences en fonds propres
-- **Gestion d'actifs** — arbitrage entre valeurs bancaires selon Sharpe et corrélation
-- **Stress testing** — analyse des drawdowns maximaux en scénario de crise
+- **Comités de risques** : suivi de la volatilité et des drawdowns du portefeuille
+- **Reporting Bâle III** : indicateurs de marché pour le calcul des exigences en fonds propres
+- **Gestion d'actifs** : arbitrage entre valeurs bancaires selon Sharpe et corrélation
+- **Stress testing** : analyse des drawdowns maximaux en scénario de crise
 
 ---
 
@@ -107,11 +107,11 @@ Ce type de dashboard est produit dans les équipes BI / Risk des banques pour :
 
 **Univers limité à 4 valeurs.** Le dashboard couvre BNP.PA, GLE.PA, ACA.PA et CS.PA (AXA). Un portefeuille complet intégrerait l'ensemble du secteur financier CAC40 + europeen (STOXX Banks).
 
-**Pas d'interactivité.** Le dashboard est statique (image PNG exportée). Une version interactive nécessiterait Plotly Dash, Streamlit, ou Power BI — outils courants en entreprise.
+**Pas d'interactivité.** Le dashboard est statique (image PNG exportée). Une version interactive nécessiterait Plotly Dash, Streamlit, ou Power BI (outils courants en entreprise).
 
 **Sharpe non calibré.** Le Sharpe simplifié utilise le taux BCE 2024 (~3,5 %) comme proxy du taux sans risque. Une implémentation rigoureuse utiliserait les OAT 10 ans à chaque date d'observation.
 
-**Données ajustées.** yfinance retourne les cours `auto_adjust=True` (dividendes et splits inclus) — cohérent pour la mesure de performance totale, pas pour la reconstitution des cours côtés.
+**Données ajustées.** yfinance retourne les cours `auto_adjust=True` (dividendes et splits inclus) : cohérent pour la mesure de performance totale, pas pour la reconstitution des cours côtés.
 
 ---
 
@@ -119,7 +119,7 @@ Ce type de dashboard est produit dans les équipes BI / Risk des banques pour :
 
 ```
 dashboard-analytique/
-├── dashboard.py               ← Script principal (8 graphiques — données réelles)
+├── dashboard.py               ← Script principal (8 graphiques : données réelles)
 ├── data/
 │   ├── cac40_banques.csv      ← Cours réels Yahoo Finance (cache local)
 │   ├── cours_cac40_banques.csv
@@ -146,4 +146,4 @@ python dashboard.py
 
 ## 👩‍💻 Auteure
 
-**Vanelle Stéphanie MANGOUA** — Recherche d'alternance en IA & Systèmes Embarqués
+**Vanelle Stéphanie MANGOUA** (recherche d'alternance en IA & Systèmes Embarqués)
